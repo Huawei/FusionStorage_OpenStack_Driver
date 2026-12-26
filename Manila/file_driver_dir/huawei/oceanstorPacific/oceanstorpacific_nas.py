@@ -68,14 +68,12 @@ huawei_opts = [
     )
 ]
 
-CONF = cfg.CONF
-CONF.register_opts(huawei_opts)
 LOG = log.getLogger(__name__)
 
 
 class HuaweiNasDriver(driver.ShareDriver):
     """Huawei Oceanstor Pacific Share Driver."""
-    VERSION = "26.2.0"
+    VERSION = "26.3.0"
 
     def __init__(self, *args, **kwargs):
         """Do initialization."""
