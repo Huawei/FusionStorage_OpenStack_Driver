@@ -150,7 +150,7 @@ FSP_QOS_INFO = {
 
 class DSWAREDriver(driver.VolumeDriver):
     """Huawei FusionStorage Driver."""
-    VERSION = "26.2.0"
+    VERSION = "26.3.0"
 
     # ThirdPartySystems wiki page
     CI_WIKI_NAME = "Huawei_FusionStorage_CI"

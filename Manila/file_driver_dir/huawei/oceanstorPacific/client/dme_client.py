@@ -176,9 +176,10 @@ class DMEClient(RestClient):
         if not self.is_online:
             return
 
+        self.semaphore.acquire()
         try:
-            self.semaphore.acquire()
             self._session.delete(self.login_url, timeout=constants.SOCKET_TIMEOUT)
+            LOG.info("Logout the DME Client success, logout_url is %s" % self.login_url)
         except Exception as err:
             LOG.warning("Logout DME Client"
                         " failed because of %(reason)s".format(reason=err))
@@ -187,7 +188,6 @@ class DMEClient(RestClient):
             self._session.close()
             self._session = None
             self.is_online = False
-            LOG.info("Logout the DME Client success, logout_url is %s" % self.login_url)
         return
 
     def relogin(self, old_token):

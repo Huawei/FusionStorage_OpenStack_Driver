@@ -156,8 +156,10 @@ def rest_set_semaphore(func):
     @functools.wraps(func)
     def wrapped(self, url, **kwargs):
         self.semaphore.acquire()
-        result = func(self, url, **kwargs)
-        self.semaphore.release()
+        try:
+            result = func(self, url, **kwargs)
+        finally:
+            self.semaphore.release()
         return result
     return wrapped
 

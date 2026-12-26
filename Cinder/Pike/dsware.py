@@ -125,14 +125,11 @@ volume_opts = [
                      'config file.'),
 ]
 
-CONF = cfg.CONF
-CONF.register_opts(volume_opts)
-
 
 @interface.volumedriver
 class DSWAREBaseDriver(customization_driver.DriverForPlatform,
                        driver.VolumeDriver):
-    VERSION = "26.2.0"
+    VERSION = "26.3.0"
     CI_WIKI_NAME = 'Huawei_FusionStorage_CI'
 
     def __init__(self, *args, **kwargs):

@@ -123,9 +123,10 @@ class PacificClient(RestClient):
         if not self.is_online:
             return
 
+        self.semaphore.acquire()
         try:
-            self.semaphore.acquire()
             self._session.delete(self.login_url, timeout=constants.SOCKET_TIMEOUT)
+            LOG.info("Logout the Pacific Client success, logout_url is %s" % self.login_url)
         except Exception as err:
             LOG.warning("Logout Pacific Client"
                         " failed because of %(reason)s".format(reason=err))
@@ -134,7 +135,6 @@ class PacificClient(RestClient):
             self._session.close()
             self._session = None
             self.is_online = False
-            LOG.info("Logout the Pacific Client success, logout_url is %s" % self.login_url)
         return
 
     def retry_relogin(self, old_token):
@@ -149,7 +149,7 @@ class PacificClient(RestClient):
 
     def relogin(self, old_token):
         if (self._session and
-                self._session.headers.get('x_auth_token') != old_token):
+                self._session.headers.get('X-Auth-Token') != old_token):
             LOG.info('Relogin has been done by other thread, '
                      'no need relogin again.')
             return {}
