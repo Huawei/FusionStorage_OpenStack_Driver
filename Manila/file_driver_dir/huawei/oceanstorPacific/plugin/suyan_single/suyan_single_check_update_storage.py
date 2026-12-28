@@ -227,7 +227,7 @@ class SuyanSingleCheckUpdateStorage(CommunityCheckUpdateStorage):
             if metrics_enum.get(value) is None:
                 continue
 
-            # covert to capacity metrics unit form KB TO BYTE
+            # convert to capacity metrics unit from KB TO BYTE
             if value in constants.ALL_CAPACITY_METRIC_NUM:
                 object_capacity[metrics_enum.get(value)] = str(driver_utils.capacity_unit_up_conversion(
                     int(data_list[key]), constants.BASE_VALUE, constants.POWER_BETWEEN_BYTE_AND_KB

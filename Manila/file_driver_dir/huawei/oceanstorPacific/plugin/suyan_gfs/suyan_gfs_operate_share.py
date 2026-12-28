@@ -432,7 +432,7 @@ class SuyanGFSOperateShare(CommunityOperateShare):
                 gfs_tier_grade_param)
             task_id_list.append(tier_grade_result.get(task_id_key))
         if gfs_tier_migrate_param:
-            LOG.info("Begin to create gfs tier migreate policy")
+            LOG.info("Begin to create gfs tier migrate policy")
             tier_migrate_task_result = self.client.create_gfs_tier_migration_policy(
                 gfs_tier_migrate_param)
             task_id_list.append(tier_migrate_task_result.get(task_id_key))
