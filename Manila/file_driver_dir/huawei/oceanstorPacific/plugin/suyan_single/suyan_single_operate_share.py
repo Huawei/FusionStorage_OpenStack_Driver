@@ -161,7 +161,7 @@ class SuyanSingleOperateShare(CommunityOperateShare):
             self.namespace_id = namespace_info.get('id')
             return
 
-        err_msg = _('Create Dtree failed, Can not fount parent share info %s on storage.') % self.share_parent_id
+        err_msg = _('Create Dtree failed, Can not find parent share info %s on storage.') % self.share_parent_id
         LOG.error(err_msg)
         raise exception.InvalidInput(reason=err_msg)
 
@@ -317,7 +317,7 @@ class SuyanSingleOperateShare(CommunityOperateShare):
 
         action = action.title()
         if (action == 'Shrink') and (cur_size > new_size):
-            err_msg = (_("Shrink share fail for space used({0}G) > new sizre({1}G)".format(cur_size, new_size)))
+            err_msg = (_("Shrink share fail for space used({0}G) > new size({1}G)".format(cur_size, new_size)))
             raise exception.InvalidInput(reason=err_msg)
 
     def _get_share_capacity_from_storage(self):
@@ -332,7 +332,7 @@ class SuyanSingleOperateShare(CommunityOperateShare):
         share_capacity = {}
         namespace_info = self.client.query_namespace_by_name(self.namespace_name)
         if not namespace_info:
-            err_msg = "Can not found namespace of share from storage, namespace name is %s." % self.namespace_name
+            err_msg = "Can not find namespace of share from storage, namespace name is %s." % self.namespace_name
             LOG.error(err_msg)
             return share_capacity
 
@@ -381,7 +381,7 @@ class SuyanSingleOperateShare(CommunityOperateShare):
     def _get_dtree_capacity(self, share_capacity):
         dtree_info = self.client.query_dtree_by_name(self.dtree_name, self.namespace_id)
         if not dtree_info:
-            err_msg = "Can not found dtree of share from storage, dtree name is %s." % self.dtree_name
+            err_msg = "Can not find dtree of share from storage, dtree name is %s." % self.dtree_name
             LOG.error(err_msg)
             return share_capacity
 

@@ -398,7 +398,7 @@ class DSWAREDriver(driver.VolumeDriver):
         check if it is FusionCloud 6.5 private cloud for QoS related
         :param volume:
         :param volume_type:
-        :return: Ture -- is
+        :return: True -- is
                   False -- not
                   None -- don't know
         """
@@ -1949,7 +1949,7 @@ class DSWAREDriver(driver.VolumeDriver):
         }
         if provider_location['offset'] == 4:
             # When volume_ref['size'] is large than min_disk. We also need
-            # to extend 1M siz, for when nova attach the volume, the dm
+            # to extend 1M size, for when nova attach the volume, the dm
             # device will be created based on the volume_ref['size']
             volume_size += 1
         return model_quick_update

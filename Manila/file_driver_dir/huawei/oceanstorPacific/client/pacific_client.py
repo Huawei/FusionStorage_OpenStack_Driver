@@ -1122,7 +1122,7 @@ class PacificClient(RestClient):
     def change_namespace_info(self, update_param):
         """
         update namespace info
-        :param update_param: the param need to be udpate
+        :param update_param: the param needs to be updated
         :return:
         """
         url = 'converged_service/namespaces'

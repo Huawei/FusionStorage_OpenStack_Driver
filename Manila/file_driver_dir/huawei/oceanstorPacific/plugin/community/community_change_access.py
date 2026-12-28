@@ -117,7 +117,7 @@ class CommunityChangeAccess(ChangeAccess):
 
         elif action == 'deny':
             if self.nfs_share_id is None:
-                LOG.info("NFS share can not found on storage, skip deny")
+                LOG.info("NFS share can not be found on storage, skip deny")
                 return
             nfs_share_clients = {}
             result = self.client.query_nfs_share_clients_information(self.nfs_share_id, self.account_id)
@@ -147,7 +147,7 @@ class CommunityChangeAccess(ChangeAccess):
                 self.client.allow_access_for_cifs(self.cifs_share_id, access_to, access_level, self.account_id)
         elif action == 'deny':
             if self.cifs_share_id is None:
-                LOG.info("CIFS share can not found on storage, skip deny")
+                LOG.info("CIFS share can not be found on storage, skip deny")
                 return
 
             cifs_share_clients = {}

@@ -333,7 +333,7 @@ class CommunityOperateShare(OperateShare):
         """
         check is need to update hot tier size
         :param namespace_info: current namespace info
-        :param new_size: final total capacity of namesapce
+        :param new_size: final total capacity of namespace
         :return: None
         """
         # check tier capacity param is valid or not
@@ -496,7 +496,7 @@ class CommunityOperateShare(OperateShare):
 
         action = action.title()
         if (action == 'Shrink') and (cur_size > new_size):
-            err_msg = "Shrink share fail for space used({0}G) > new sizre({1}G)".format(cur_size, new_size)
+            err_msg = "Shrink share fail for space used({0}G) > new size({1}G)".format(cur_size, new_size)
             LOG.error(err_msg)
             raise exception.InvalidInput(reason=err_msg)
 
@@ -621,7 +621,7 @@ class CommunityOperateShare(OperateShare):
 
     def _get_namespace_storage_pool_name(self, namespace_info):
         if not namespace_info:
-            error_msg = "Can not found namespace of share on storage, namespace name is %s" % self.namespace_name
+            error_msg = "Can not find namespace of share on storage, namespace name is %s" % self.namespace_name
             LOG.error(error_msg)
             raise exception.InvalidShare(error_msg)
         storage_pool_id = namespace_info.get('storage_pool_id')
@@ -630,7 +630,7 @@ class CommunityOperateShare(OperateShare):
             return storage_pool_name
         storage_pool_info = self.client.query_pool_info(storage_pool_id)
         if not storage_pool_info:
-            error_msg = "Can not found share storage pool name"
+            error_msg = "Can not find share storage pool name"
             LOG.error(error_msg)
             raise exception.InvalidShare(error_msg)
         return storage_pool_info[0].get('storagePoolName')

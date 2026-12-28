@@ -45,7 +45,7 @@ def capacity_unit_up_conversion(raw_capacity, base_value, power):
 
 def capacity_unit_down_conversion(raw_capacity, base_value, power):
     """
-    Converting Capacity Units from Large to Smller
+    Converting Capacity Units from Large to Smaller
     :param raw_capacity: Capacity to be converted
     :param base_value: Base of conversion unit
     :param power: power of base
@@ -125,7 +125,7 @@ def convert_capacity(cap, org_unit, tgt_unit):
 
 def add_or_update_dict_key(tgt_dict, tgt_key, tgt_value):
     """
-    when tgt dict not have tgt_key，and tgt_key and set tgt_value in a  new list
+    when tgt dict does not have tgt_key, add tgt_key and set tgt_value in a new list
     otherwise, append new_value in existed list
     """
     if tgt_key not in tgt_dict:
@@ -136,8 +136,8 @@ def add_or_update_dict_key(tgt_dict, tgt_key, tgt_value):
 
 def extract_zipfile(zip_file_path, base_dir, max_file_num, max_file_size):
     """
-    extract tar file and get all files in tar file
-    :param zip_file_path: tar file abs path
+    extract zip file and get all files in zip file
+    :param zip_file_path: zip file abs path
     :param base_dir: target path to be extract
     :param max_file_num: max file number in zip compressed package
     :param max_file_size: max files total size in zip compressed package
@@ -151,14 +151,14 @@ def extract_zipfile(zip_file_path, base_dir, max_file_num, max_file_size):
     try:
         zip_ref = zipfile.ZipFile(zip_file_path, "r")
     except Exception as err:
-        LOG.warning("try get tarfile object failed, reason is %s", err)
+        LOG.warning("try get zipfile object failed, reason is %s", err)
         return []
     if not check_zip_ref_legal(zip_ref, max_file_num, max_file_size):
         return []
     try:
         zip_ref.extractall(base_dir)
     except Exception as err:
-        LOG.warning("extract all tarfile object failed, reason is %s", err)
+        LOG.warning("extract all zipfile object failed, reason is %s", err)
         return []
     finally:
         zip_ref.close()
@@ -168,7 +168,7 @@ def extract_zipfile(zip_file_path, base_dir, max_file_num, max_file_size):
 def check_zip_ref_legal(zip_ref, max_file_num, max_file_size):
     """
     Prevent compression bomb and cross-directory decompression
-    :param zip_ref: tar object
+    :param zip_ref: zip object
     :param max_file_num: max file number in zip compressed package
     :param max_file_size: max files total size in zip compressed package
     """

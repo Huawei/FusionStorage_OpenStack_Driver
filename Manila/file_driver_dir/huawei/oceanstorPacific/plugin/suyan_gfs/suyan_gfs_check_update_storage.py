@@ -135,11 +135,11 @@ class SuyanGFSCheckUpdateStorage(CommunityCheckUpdateStorage):
         return all_share_usages
 
     def _check_and_set_tier_quota(self, gfs_info, all_share_usages, name_key):
-        """判断gfs是否设置ssd和hhd，如果设置则获取ssd和hhd的容量信息"""
+        """判断gfs是否设置ssd和hdd，如果设置则获取ssd和hdd的容量信息"""
         gfs_name = gfs_info.get(name_key)
         disk_pool_limit = gfs_info.get('disk_pool_limit', {})
         if not disk_pool_limit:
-            LOG.info("Gfs %s not set hot_data_size, don't return ssd and hhd "
+            LOG.info("Gfs %s not set hot_data_size, don't return ssd and hdd "
                      "capacity", gfs_name)
             return all_share_usages
         ssd_hard_quota = self._get_tier_capacity(disk_pool_limit.get('tier_hot_limit', 0), constants.CAP_KB)
